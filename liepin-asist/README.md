@@ -19,8 +19,15 @@ liepin-asist/
 ├── AGENTS.md                          # Agent 全局配置（Standing Orders 安全规则）
 ├── README.md                          # 本文件
 └── skills/
-    └── liepin-recruiter/
-        └── SKILL.md                   # 猎聘自动寻访技能（核心业务逻辑）
+    ├── liepin-recruiter/
+    │   └── SKILL.md                   # 猎聘自动寻访技能（核心业务逻辑）
+    └── knowledge-practice-learning/
+        ├── SKILL.md                   # 知识体系快速学习与实践转化技能
+        └── references/
+            ├── framework-routing.md   # 方法路由参考
+            ├── question-matrix.md     # 问题链矩阵参考
+            ├── source-strategy.md     # 检索与证据组织参考
+            └── practice-design.md     # 实践任务与示例支撑参考
 ```
 
 ## 安装部署
@@ -41,6 +48,10 @@ cp AGENTS.md ~/.openclaw/workspace/AGENTS.md
 mkdir -p ~/.openclaw/workspace/skills/liepin-recruiter
 cp skills/liepin-recruiter/SKILL.md ~/.openclaw/workspace/skills/liepin-recruiter/
 
+mkdir -p ~/.openclaw/workspace/skills/knowledge-practice-learning/references
+cp skills/knowledge-practice-learning/SKILL.md ~/.openclaw/workspace/skills/knowledge-practice-learning/
+cp skills/knowledge-practice-learning/references/* ~/.openclaw/workspace/skills/knowledge-practice-learning/references/
+
 # 3. 配置浏览器接管模式
 openclaw config
 # 选择 Tools -> Browser -> Driver -> existing-session
@@ -57,6 +68,8 @@ openclaw browser --browser-profile user status
 
 ## 使用示例
 
+### 猎聘招聘技能
+
 在飞书中向招聘助手发送消息：
 
 **结构化格式**：
@@ -72,6 +85,21 @@ openclaw browser --browser-profile user status
 **自然语言格式**：
 ```
 帮我找5个上海的LLM算法工程师(RAG方向)，5年以上经验，熟悉RAG和向量数据库，优先来自理想汽车或小米科技的候选人。
+```
+
+### 知识学习技能
+
+在对话中可直接调用 `knowledge-practice-learning`，用于：
+
+- 快速确认一个陌生概念或名称是否成立
+- 建立某个知识体系的静态结构与动态机制
+- 结合学习者基础生成个性化学习路径
+- 设计练习、项目与当用户卡住时的示例脚手架
+
+示例请求：
+
+```text
+请用 knowledge-practice-learning 帮我快速学习多模态大模型，并给出面向微调的实践路径。
 ```
 
 ## 当前账号已发布职位
